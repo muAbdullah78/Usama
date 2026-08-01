@@ -10,11 +10,19 @@ import { vehicles, rentFeatures, rentUseCases } from "@/data/vehicles";
 import { waLink } from "@/data/site";
 import { WhatsAppIcon } from "@/components/icons";
 
+const description =
+  "UTS Rent-a-Car: Toyota Coaster, Grand Cabin, Hiace Commuter and Changan Karvaan with professional drivers for tours, weddings, corporate and family travel across Pakistan.";
+
 export const metadata: Metadata = {
-  title: "Rent a Car — Coaster, Grand Cabin, Hiace & Karvaan with Driver",
-  description:
-    "UTS Rent-a-Car: Toyota Coaster, Grand Cabin, Hiace Commuter and Changan Karvaan with professional drivers for tours, weddings, corporate and family travel across Pakistan.",
+  title: "Rent a Car — Vans & Coaches with Driver",
+  description,
   alternates: { canonical: "/rent-a-car" },
+  openGraph: {
+    title: "UTS Rent-a-Car — Coaster, Grand Cabin, Hiace & Karvaan",
+    description,
+    url: "/rent-a-car",
+  },
+  twitter: { title: "UTS Rent-a-Car", description },
 };
 
 export default function RentACarPage() {
@@ -64,7 +72,7 @@ export default function RentACarPage() {
                       className="aspect-[16/9] w-full"
                       sizes="(max-width: 640px) 90vw, 560px"
                       rounded="rounded-none"
-                      label={`Add ${v.name} photo`}
+                      label={`${v.name} photo coming soon`}
                     />
                     <span className="absolute left-4 top-4 rounded-full bg-navy-950/90 px-3 py-1 text-xs font-semibold text-gold-400 backdrop-blur">
                       {v.category}

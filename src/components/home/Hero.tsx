@@ -134,7 +134,7 @@ export function Hero() {
               ))}
             </svg>
 
-            <div className="mt-5 grid grid-cols-2 gap-2.5">
+            <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {routeGroups.slice(0, 6).map((g) => (
                 <Link
                   key={g.id}

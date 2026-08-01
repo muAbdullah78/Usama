@@ -67,7 +67,7 @@ export function RouteSearch() {
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Clear search"
-                className="shrink-0 rounded-full p-1 text-navy-400 hover:bg-navy-100 hover:text-navy-700"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-navy-400 hover:bg-navy-100 hover:text-navy-700"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -81,7 +81,7 @@ export function RouteSearch() {
                 key={r}
                 type="button"
                 onClick={() => setRegion(r)}
-                className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                   region === r
                     ? "bg-navy-950 text-white"
                     : "bg-navy-50 text-navy-700 hover:bg-navy-100"
@@ -96,7 +96,7 @@ export function RouteSearch() {
 
       {/* Search results summary */}
       {q && (
-        <div className="container-page mt-8">
+        <div className="container-page mt-8" role="status" aria-live="polite">
           {matches.length > 0 ? (
             <div className="rounded-2xl border border-gold-500/30 bg-gold-500/[0.06] p-5">
               <p className="text-sm font-semibold text-navy-900">
@@ -108,7 +108,7 @@ export function RouteSearch() {
                   <Link
                     key={`${m.group.id}-${m.stop}-${i}`}
                     href={`#group-${m.group.id}`}
-                    className="inline-flex items-center gap-2 rounded-full border border-navy-100 bg-white px-3 py-1.5 text-sm text-navy-800 shadow-sm transition-colors hover:border-navy-300"
+                    className="inline-flex items-center gap-2 rounded-full border border-navy-100 bg-white px-3 py-2 text-sm text-navy-800 shadow-sm transition-colors hover:border-navy-300"
                   >
                     <span className="grid h-5 w-5 place-items-center rounded-md bg-navy-950 text-[11px] font-extrabold text-gold-400">
                       {m.group.id}
@@ -140,7 +140,7 @@ export function RouteSearch() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn bg-[#25D366] text-white hover:brightness-105"
+                className="btn-whatsapp"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 Ask on WhatsApp
@@ -156,8 +156,8 @@ export function RouteSearch() {
           <GroupCard key={g.id} group={g} q={q} highlighted={matchedGroupIds.has(g.id)} />
         ))}
 
-        {visibleGroups.length === 0 && (
-          <p className="py-10 text-center text-navy-500">
+        {!q && visibleGroups.length === 0 && (
+          <p className="py-10 text-center text-navy-600">
             No route groups in this filter.
           </p>
         )}
@@ -175,6 +175,11 @@ function GroupCard({
   q: string;
   highlighted: boolean;
 }) {
+  const [expanded, setExpanded] = useState(false);
+  const LIMIT = 15;
+  const showAll = !!q || expanded || group.stops.length <= LIMIT;
+  const visibleStops = showAll ? group.stops : group.stops.slice(0, LIMIT);
+
   return (
     <article
       id={`group-${group.id}`}
@@ -210,12 +215,12 @@ function GroupCard({
           All stops on this route
         </p>
         <div className="flex flex-wrap gap-2">
-          {group.stops.map((stop) => {
+          {visibleStops.map((stop) => {
             const match = q && norm(stop).includes(q);
             return (
               <span
                 key={stop}
-                className={`rounded-full px-3 py-1.5 text-sm transition-colors ${
+                className={`rounded-lg px-3 py-1.5 text-sm transition-colors ${
                   match
                     ? "bg-gold-500 font-semibold text-navy-950"
                     : "bg-navy-50 text-navy-700"
@@ -226,6 +231,16 @@ function GroupCard({
             );
           })}
         </div>
+        {!q && group.stops.length > LIMIT && (
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-navy-100 px-4 py-2 text-sm font-semibold text-navy-800 transition-colors hover:bg-navy-50"
+            aria-expanded={expanded}
+          >
+            {expanded ? "Show fewer" : `Show all ${group.stops.length} stops`}
+          </button>
+        )}
       </div>
     </article>
   );

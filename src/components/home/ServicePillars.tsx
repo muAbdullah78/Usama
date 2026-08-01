@@ -68,7 +68,7 @@ export function ServicePillars() {
 
                 <p
                   className={`mt-6 text-xs font-semibold uppercase tracking-widest ${
-                    s.featured ? "text-gold-400" : "text-gold-600"
+                    s.featured ? "text-gold-400" : "text-gold-700"
                   }`}
                 >
                   {s.kicker}

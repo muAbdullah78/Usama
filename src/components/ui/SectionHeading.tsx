@@ -18,7 +18,13 @@ export function SectionHeading({
     <div className={`max-w-2xl ${alignment}`}>
       {eyebrow && (
         <Reveal>
-          <span className="eyebrow">{eyebrow}</span>
+          <span
+            className={`eyebrow ${
+              light ? "border-gold-400/30 bg-gold-400/10 text-gold-300" : ""
+            }`}
+          >
+            {eyebrow}
+          </span>
         </Reveal>
       )}
       <Reveal delay={0.05}>

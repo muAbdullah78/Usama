@@ -9,11 +9,19 @@ import { tripDestinations, tripPerks } from "@/data/trips";
 import { waLink } from "@/data/site";
 import { WhatsAppIcon } from "@/components/icons";
 
+const description =
+  "Every semester UTS runs student trips to Hunza, Skardu, Naran, Swat and more — at student-adjusted prices. Custom family and corporate tours available too.";
+
 export const metadata: Metadata = {
   title: "Trips & Tours — Student Trips to Northern Pakistan",
-  description:
-    "Every semester UTS runs student trips to Hunza, Skardu, Naran, Swat and more — at student-adjusted prices. Custom family and corporate tours available too.",
+  description,
   alternates: { canonical: "/trips" },
+  openGraph: {
+    title: "UTS Trips & Tours — student trips to northern Pakistan",
+    description,
+    url: "/trips",
+  },
+  twitter: { title: "UTS Trips & Tours", description },
 };
 
 export default function TripsPage() {
@@ -40,7 +48,12 @@ export default function TripsPage() {
       {/* Perks */}
       <section className="section">
         <div className="container-page">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <SectionHeading
+            eyebrow="Why UTS trips"
+            title="Travel with confidence"
+            intro="The same safe, reliable service you trust for the daily commute — now taking you somewhere beautiful."
+          />
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {tripPerks.map((p, i) => (
               <Reveal key={p.title} delay={i * 0.07}>
                 <div className="h-full rounded-2xl border border-navy-100 bg-white p-6 shadow-card">
@@ -76,10 +89,10 @@ export default function TripsPage() {
                     className="aspect-[16/10] w-full"
                     sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 380px"
                     rounded="rounded-none"
-                    label="Add trip photo"
+                    label="Trip photo coming soon"
                   />
                   <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold-600">
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold-700">
                       <Mountain className="h-4 w-4" />
                       {t.region}
                     </div>

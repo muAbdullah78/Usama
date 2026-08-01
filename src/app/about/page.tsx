@@ -9,11 +9,19 @@ import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { stats } from "@/data/content";
 import { site } from "@/data/site";
 
+const description =
+  "The story of Usama Transport Solution — how a CUST student's idea grew into the university's official transport partner and the largest student network in Islamabad & Rawalpindi.";
+
 export const metadata: Metadata = {
-  title: "About UTS — Founded by a CUST Graduate, for CUST Students",
-  description:
-    "The story of Usama Transport Solution — how a CUST student's idea grew into the university's official transport partner and the largest student network in Islamabad & Rawalpindi.",
+  title: "About — Founded by a CUST Graduate, for Students",
+  description,
   alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About Usama Transport Solution (UTS)",
+    description,
+    url: "/about",
+  },
+  twitter: { title: "About UTS", description },
 };
 
 const values = [
@@ -77,13 +85,13 @@ export default function AboutPage() {
                 className="aspect-[4/5] w-full shadow-soft"
                 sizes="(max-width: 1024px) 90vw, 440px"
                 rounded="rounded-3xl"
-                label="Add founder.jpg"
+                label="Founder photo coming soon"
               />
               <div className="absolute -bottom-5 left-1/2 w-[85%] -translate-x-1/2 rounded-2xl border border-navy-100 bg-white p-4 text-center shadow-card">
                 <p className="font-display text-lg font-bold text-navy-900">
                   {site.founder.name}
                 </p>
-                <p className="text-xs uppercase tracking-widest text-gold-600">
+                <p className="text-xs uppercase tracking-widest text-gold-700">
                   {site.founder.role} · {site.founder.alma}
                 </p>
               </div>

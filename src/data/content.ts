@@ -4,7 +4,7 @@ import { routeGroups, totalStops } from "./routes";
 export const stats = [
   { value: `${routeGroups.length}`, label: "Route groups", sub: "Across the twin cities" },
   { value: `${totalStops}+`, label: "Pick & drop stops", sub: "Islamabad & Rawalpindi" },
-  { value: "1000s", label: "Students served", sub: "Every semester" },
+  { value: "Thousands", label: "Students served", sub: "Every semester" },
   { value: "CUST", label: "Official partner", sub: "University transport" },
 ];
 
@@ -61,27 +61,41 @@ export const portalSteps = [
 ];
 
 /**
- * TESTIMONIALS — ⚠️ PLACEHOLDER EXAMPLES.
- * Replace these with real student reviews before / soon after launch.
- * Keep the same shape (name, detail, quote).
+ * TESTIMONIALS
+ * ----------------------------------------------------------------------
+ * We do NOT show made-up reviews as if they were real. Until you have
+ * genuine, attributable student reviews:
+ *   - `hasRealTestimonials` stays `false`
+ *   - the site shows the honest "what students value" section below
+ *     (no star ratings, no invented quotes)
+ *
+ * When you collect real reviews (with permission), paste them into
+ * `testimonials`, then set `hasRealTestimonials = true`. The section will
+ * switch to showing the real quotes with star ratings.
  */
-export const testimonials = [
+export const hasRealTestimonials = false;
+
+export const testimonials: Array<{
+  name: string;
+  detail: string;
+  quote: string;
+}> = [
+  // Example shape — replace with REAL reviews, then flip the flag above:
+  // { name: "Ahmed R.", detail: "BS SE, CUST", quote: "Always on time…" },
+];
+
+/** Honest value points shown until real testimonials exist (no fake quotes). */
+export const studentValues = [
   {
-    name: "CUST Student",
-    detail: "BS Software Engineering",
-    quote:
-      "The bus is always on time and the driver is really respectful. Been using UTS for two years and never had an issue getting to campus.",
+    title: "On time, every day",
+    desc: "Students plan their whole morning around us — and we make sure the bus is there when it should be.",
   },
   {
-    name: "CUST Student",
-    detail: "BBA",
-    quote:
-      "Booked a semester trip to Hunza with UTS — well organised and genuinely affordable for students. Would do it again.",
+    title: "Fares built for students",
+    desc: "Reliable service at fair, student-friendly prices, with a simple monthly fee and no surprises.",
   },
   {
-    name: "Parent",
-    detail: "Rawalpindi",
-    quote:
-      "As a parent, the thing I care about is safety. UTS drivers are careful and the pick & drop is reliable every single day.",
+    title: "Safety first, always",
+    desc: "Careful, professional drivers and a well-maintained fleet — the reason parents trust UTS too.",
   },
 ];

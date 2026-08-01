@@ -39,7 +39,7 @@ export function CTABanner({
                   href={waLink(whatsappMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn bg-[#25D366] text-white hover:brightness-105"
+                  className="btn-whatsapp"
                 >
                   <WhatsAppIcon className="h-5 w-5" />
                   WhatsApp us

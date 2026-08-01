@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
   Phone,
   Mail,
@@ -15,11 +16,19 @@ import { CopyField } from "@/components/ui/CopyField";
 import { WhatsAppIcon } from "@/components/icons";
 import { site, waLink, telLink, mailLink } from "@/data/site";
 
+const description =
+  "Get in touch with Usama Transport Solution. Call or WhatsApp us, email, or find the bank details to pay your CUST transport fee. Serving Islamabad & Rawalpindi.";
+
 export const metadata: Metadata = {
-  title: "Contact UTS — Call, WhatsApp & Fee Payment Details",
-  description:
-    "Get in touch with Usama Transport Solution. Call or WhatsApp us, email, or find the bank details to pay your CUST transport fee. Serving Islamabad & Rawalpindi.",
+  title: "Contact — Call, WhatsApp & Fee Payment",
+  description,
   alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact UTS — call, WhatsApp & fee payment",
+    description,
+    url: "/contact",
+  },
+  twitter: { title: "Contact UTS", description },
 };
 
 export default function ContactPage() {
@@ -71,7 +80,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className={`group flex h-full flex-col items-start gap-4 rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 ${
                     c.accent
-                      ? "border-transparent bg-[#25D366] text-white shadow-soft"
+                      ? "border-transparent bg-[#0a8043] text-white shadow-soft"
                       : "border-navy-100 bg-white text-navy-900 shadow-card hover:border-navy-200"
                   }`}
                 >
@@ -85,7 +94,7 @@ export default function ContactPage() {
                   <div>
                     <p
                       className={`text-xs font-semibold uppercase tracking-wider ${
-                        c.accent ? "text-white/80" : "text-navy-400"
+                        c.accent ? "text-white/90" : "text-navy-400"
                       }`}
                     >
                       {c.title}
@@ -140,9 +149,12 @@ export default function ContactPage() {
                   <p className="mt-1 text-sm leading-relaxed text-navy-600">
                     Full pick &amp; drop coverage across the twin cities, plus
                     Wah Cantt and Taxila — see the{" "}
-                    <a href="/routes" className="font-semibold text-navy-900 underline">
+                    <Link
+                      href="/routes"
+                      className="font-semibold text-navy-900 underline"
+                    >
                       routes page
-                    </a>
+                    </Link>
                     .
                   </p>
                 </div>

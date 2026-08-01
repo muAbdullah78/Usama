@@ -66,6 +66,7 @@ export function Navbar() {
         <div className="hidden items-center gap-2 lg:flex">
           <a
             href={telLink}
+            aria-label={`Call UTS at ${site.contact.phoneDisplay}`}
             className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-navy-700 hover:text-navy-900"
           >
             <Phone className="h-4 w-4" />

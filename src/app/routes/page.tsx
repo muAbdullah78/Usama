@@ -4,11 +4,19 @@ import { RouteSearch } from "@/components/routes/RouteSearch";
 import { CTABanner } from "@/components/CTABanner";
 import { routeGroups, totalStops } from "@/data/routes";
 
+const description =
+  "Search your stop and find your UTS route group. Seven groups covering Islamabad, Rawalpindi, Wah Cantt and Taxila for CUST student pick & drop.";
+
 export const metadata: Metadata = {
-  title: "Routes & Stops — CUST Pick & Drop across Islamabad & Rawalpindi",
-  description:
-    "Search your stop and find your UTS route group. Seven groups covering Islamabad, Rawalpindi, Wah Cantt and Taxila for CUST student pick & drop.",
+  title: "Routes & Stops — Islamabad & Rawalpindi Pick & Drop",
+  description,
   alternates: { canonical: "/routes" },
+  openGraph: {
+    title: "UTS Routes & Stops — find your CUST pick & drop group",
+    description,
+    url: "/routes",
+  },
+  twitter: { title: "UTS Routes & Stops", description },
 };
 
 export default function RoutesPage() {

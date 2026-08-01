@@ -36,7 +36,7 @@ export function CopyField({
         aria-label={`Copy ${label}`}
         className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
           copied
-            ? "bg-green-100 text-green-700"
+            ? "bg-gold-500 text-navy-950"
             : "bg-navy-50 text-navy-700 hover:bg-navy-100"
         }`}
       >

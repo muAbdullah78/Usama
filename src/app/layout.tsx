@@ -27,7 +27,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} (UTS) — CUST Student Transport, Trips & Rentals`,
+    default: `${site.name} — CUST Transport, Trips & Rentals`,
     template: `%s | ${site.shortName}`,
   },
   description: site.descriptionShort,
@@ -84,7 +84,7 @@ const jsonLd = {
   telephone: site.contact.phoneRaw,
   email: site.contact.email,
   image: `${site.url}/opengraph-image`,
-  logo: `${site.url}/opengraph-image`,
+  logo: `${site.url}/icon.svg`,
   foundingDate: String(site.foundedYear),
   founder: { "@type": "Person", name: site.founder.name },
   areaServed: [

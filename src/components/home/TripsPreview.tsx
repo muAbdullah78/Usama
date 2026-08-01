@@ -34,10 +34,10 @@ export function TripsPreview() {
                   className="aspect-[16/10] w-full"
                   sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 380px"
                   rounded="rounded-none"
-                  label="Add trip photo"
+                  label="Trip photo coming soon"
                 />
                 <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold-600">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold-700">
                     <Mountain className="h-4 w-4" />
                     {t.region}
                   </div>

@@ -16,7 +16,7 @@ export function FounderNote() {
               className="aspect-[4/5] w-full max-w-sm shadow-2xl lg:max-w-md"
               sizes="(max-width: 1024px) 90vw, 400px"
               rounded="rounded-3xl"
-              label="Add founder.jpg"
+              label="Founder photo coming soon"
             />
             <div className="absolute -bottom-5 -right-3 hidden rounded-2xl border border-white/10 bg-white/[0.06] px-5 py-4 backdrop-blur sm:block">
               <p className="font-display text-lg font-bold text-white">
