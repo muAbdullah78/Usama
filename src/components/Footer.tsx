@@ -11,7 +11,7 @@ import {
 import { WhatsAppIcon } from "./icons";
 
 export function Footer() {
-  const year = 2025;
+  const year = new Date().getFullYear();
   return (
     <footer className="relative overflow-hidden bg-navy-950 text-navy-100">
       <div
