@@ -2,108 +2,276 @@
 @tailwind components;
 @tailwind utilities;
 
+/* =====================================================================
+   UTS — LIGHT CORPORATE THEME
+   Brand navy #0A1F44 + brand gold #C9A227 on a white canvas.
+
+   COLOUR RULE (please keep): brand gold is only 2.42:1 on white, so it
+   is never used as text on a light background. Gold text on white must
+   be gold-700 (#866619). Labels on a gold button are navy-950.
+   ===================================================================== */
+
 :root {
   --font-inter: "Inter", system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", var(--font-inter);
+
+  /* Semantic tokens — light surfaces */
+  --c-canvas: #ffffff;
+  --c-canvas-subtle: #f7f9fb;
+  --c-surface: #ffffff;
+  --c-border: #e2e8f0; /* decorative only */
+  --c-border-control: #7c93ae; /* inputs & buttons — 3.16:1 */
+  --c-text: #0a1f44; /* 16.25:1 */
+  --c-text-secondary: #4c5b6e; /* 6.93:1 */
+  --c-text-muted: #5e6e82; /* 5.21:1, safe on tinted bands too */
+  --c-accent: #c9a227; /* FILL ONLY on light */
+  --c-accent-strong: #a9851c; /* rings & rules on light */
+  --c-text-accent: #866619; /* the only gold safe as text on white */
+  --c-on-accent: #061532; /* label colour on a gold fill — 7.48:1 */
+  --c-ring: #a9851c;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    /* Stops iOS Safari from zooming when a form field is focused. */
+    text-size-adjust: 100%;
   }
 
   body {
     @apply bg-white text-navy-900 antialiased;
     text-rendering: optimizeLegibility;
+    /* Belt-and-braces against horizontal scroll on small screens. */
+    overflow-x: hidden;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display font-bold tracking-tight;
+    @apply font-display font-bold tracking-tight text-navy-900;
+    /* Prevents long words (e.g. "Transportation") overflowing on 320px screens. */
+    overflow-wrap: break-word;
+  }
+
+  p {
+    overflow-wrap: break-word;
   }
 
   ::selection {
-    @apply bg-gold-300/60 text-navy-950;
+    @apply bg-gold-200 text-navy-950;
   }
 
-  /* Accessible focus ring */
+  /* Accessible focus ring.
+     The 2px offset renders the page background, so the ring only needs
+     contrast against the canvas — this is what makes gold legal here. */
   :focus-visible {
-    @apply outline-none ring-2 ring-gold-400 ring-offset-2 ring-offset-white;
+    outline: 2px solid var(--c-ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* On navy surfaces the ring switches to the brighter gold-400. */
+  .on-navy :focus-visible {
+    outline-color: #d6ac3e;
+  }
+
+  /* Respect users who ask for less motion. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 @layer components {
+  /* ---- Layout ------------------------------------------------------ */
   .container-page {
-    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
-  }
-
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-offset-2;
-  }
-
-  .btn-gold {
-    @apply btn bg-gold-500 text-navy-950 shadow-gold hover:bg-gold-400 hover:-translate-y-0.5;
-  }
-
-  .btn-navy {
-    @apply btn bg-navy-900 text-white hover:bg-navy-800 hover:-translate-y-0.5;
-  }
-
-  .btn-outline {
-    @apply btn border border-navy-200 bg-white text-navy-900 hover:-translate-y-0.5 hover:border-navy-300 hover:bg-navy-50;
-  }
-
-  .btn-ghost-light {
-    @apply btn border border-white/25 bg-white/10 text-white backdrop-blur hover:-translate-y-0.5 hover:bg-white/20;
-  }
-
-  .btn-whatsapp {
-    @apply btn bg-[#0a8043] text-white hover:-translate-y-0.5 hover:bg-[#0b6f3c];
-  }
-
-  .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-gold-500/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-gold-700;
-  }
-
-  .card {
-    @apply rounded-2xl border border-navy-100 bg-white shadow-card;
+    @apply mx-auto w-full max-w-page px-5 sm:px-6 lg:px-8;
   }
 
   .section {
-    @apply py-16 sm:py-24;
+    @apply py-14 sm:py-20 lg:py-24;
+  }
+
+  .section-tight {
+    @apply py-10 sm:py-14;
+  }
+
+  /* A subtly tinted band used to separate sections without going dark. */
+  .band-subtle {
+    @apply bg-grey-50;
+  }
+
+  .band-navy-soft {
+    @apply bg-navy-50;
+  }
+
+  /* The one dark region per page. */
+  .band-navy {
+    @apply bg-navy-900 text-white;
+  }
+
+  /* ---- Buttons ----------------------------------------------------- */
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold
+           transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out;
+  }
+
+  /* Gold fill + navy label (7.48:1). Never white text on gold. */
+  .btn-gold {
+    @apply btn bg-gold-500 text-navy-950 shadow-gold hover:bg-gold-400 hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-navy {
+    @apply btn bg-navy-900 text-white hover:bg-navy-800 hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply btn border border-grey-450 bg-white text-navy-900 hover:-translate-y-0.5 hover:border-navy-600 hover:bg-navy-50 active:translate-y-0;
+  }
+
+  /* For use on navy bands only. */
+  .btn-ghost-light {
+    @apply btn border border-white/30 bg-white/10 text-white backdrop-blur hover:-translate-y-0.5 hover:bg-white/20 active:translate-y-0;
+  }
+
+  .btn-whatsapp {
+    @apply btn bg-whatsapp text-white hover:bg-whatsapp-hover hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-sm {
+    @apply min-h-[40px] px-4 py-2 text-[0.8125rem];
+  }
+
+  /* ---- Eyebrow / pills --------------------------------------------- */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-gold-600/35 bg-gold-50 px-3.5 py-1.5
+           text-eyebrow uppercase text-gold-700;
+  }
+
+  .eyebrow-on-navy {
+    @apply inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-white/10 px-3.5 py-1.5
+           text-eyebrow uppercase text-gold-300;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-navy-50 px-3 py-1 text-caption font-semibold text-navy-700;
+  }
+
+  .pill-gold {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-gold-100 px-3 py-1 text-caption font-semibold text-gold-800;
+  }
+
+  /* ---- Cards -------------------------------------------------------- */
+  .card {
+    @apply rounded-card border border-grey-200 bg-white shadow-card;
+  }
+
+  .card-hover {
+    @apply card transition-[transform,box-shadow,border-color] duration-200 ease-out
+           hover:-translate-y-1 hover:border-grey-300 hover:shadow-card-hover;
+  }
+
+  /* Icon tile used on service cards. */
+  .icon-tile {
+    @apply inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-navy-700;
+  }
+
+  .icon-tile-gold {
+    @apply inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold-100 text-gold-800;
+  }
+
+  /* ---- Forms -------------------------------------------------------- */
+  .field {
+    @apply block w-full rounded-xl border border-grey-450 bg-white px-4 py-3 text-body text-navy-900
+           placeholder:text-grey-500 focus:border-navy-600 focus:outline-none focus-visible:outline-2;
+    /* 16px minimum stops iOS zooming on focus. */
+    font-size: max(16px, 1rem);
+  }
+
+  .label {
+    @apply mb-1.5 block text-body-sm font-semibold text-navy-800;
+  }
+
+  /* ---- Text helpers -------------------------------------------------- */
+  /* Kept for backwards compatibility with existing components. */
+  .heading-1 {
+    @apply text-display-2;
   }
 
   .heading-2 {
-    @apply text-3xl sm:text-4xl md:text-[2.75rem] leading-[1.1];
+    @apply text-heading-1;
   }
 
   .link-underline {
-    @apply relative after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all hover:after:w-full;
+    @apply font-semibold text-navy-700 underline decoration-gold-600 decoration-2 underline-offset-4
+           transition-colors hover:text-navy-900 hover:decoration-gold-500;
+  }
+
+  /* Animated dashed line used by the route illustrations. */
+  .route-dash {
+    stroke-dasharray: 6 8;
+    stroke-dashoffset: 200;
+    animation: dash 2.4s ease-out forwards;
+  }
+
+  .lead {
+    @apply text-body-lg text-grey-600;
+  }
+
+  .muted {
+    @apply text-grey-500;
+  }
+
+  /* A 2px gold rule — legal because it's decorative, not a control. */
+  .rule-gold {
+    @apply h-0.5 w-12 rounded-full bg-gold-500;
+  }
+
+  /* ---- Tables (rate cards) -------------------------------------------- */
+  /* Any wide content must scroll inside itself, never the page. */
+  .table-scroll {
+    @apply -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0;
+    -webkit-overflow-scrolling: touch;
   }
 }
 
-/* Route dash motif animation (used on hero + section dividers) */
-.route-dash {
-  stroke-dasharray: 8 10;
-  animation: routeflow 1.4s linear infinite;
-}
-@keyframes routeflow {
+@keyframes dash {
   to {
-    stroke-dashoffset: -18;
+    stroke-dashoffset: 0;
   }
 }
 
-/* Respect reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
+@layer utilities {
+  /* Keeps hero/section art from causing horizontal overflow. */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Screen-reader-only text. */
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
   }
 }
