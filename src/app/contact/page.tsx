@@ -5,19 +5,15 @@ import {
   Mail,
   Instagram,
   MapPin,
-  Building2,
   UserRound,
-  Landmark,
 } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
-import { PortalSteps } from "@/components/PortalSteps";
 import { Reveal } from "@/components/ui/Reveal";
-import { CopyField } from "@/components/ui/CopyField";
 import { WhatsAppIcon } from "@/components/icons";
 import { site, waLink, telLink, mailLink } from "@/data/site";
 
 const description =
-  "Get in touch with Usama Transport Solution. Call or WhatsApp us, email, or find the bank details to pay your CUST transport fee. Serving Islamabad & Rawalpindi.";
+  "Contact Usama Transport Solution in Islamabad & Rawalpindi. Call or WhatsApp Usama Khan (CEO) for bookings and rentals, or Akash Ahmad (GM) for institutional transport contracts. Available 24/7.";
 
 export const metadata: Metadata = {
   title: "Contact — Call, WhatsApp & Fee Payment",
@@ -164,60 +160,37 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Fee payment details */}
-      <section className="section bg-navy-50/50 pt-0">
+      {/* Existing students — fee payment lives on the CUST page */}
+      <section className="section band-navy-soft pt-0">
         <div className="container-page">
-          <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
-            <div>
-              <span className="eyebrow">Pay your fee</span>
+          <div className="card flex flex-col items-start gap-6 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <span className="eyebrow">Already riding with us?</span>
               <h2 className="heading-2 mt-4 text-navy-900">
-                Transport fee payment details
+                Student fee payment &amp; ride passes
               </h2>
-              <p className="mt-4 leading-relaxed text-navy-600">
-                Transfer the exact fee to the account below, then upload your
-                payment screenshot on the{" "}
-                <a
-                  href={site.portal.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-navy-900 underline"
-                >
-                  Student Portal
-                </a>{" "}
-                to confirm. Your fee stays marked unpaid until the confirmation
-                is submitted.
+              <p className="mt-4 text-body text-grey-600">
+                If you&rsquo;re a CUST student, your transport fee details, bank
+                account information and the student portal all live on the CUST
+                transport page — along with the full route network.
               </p>
-              <div className="mt-5 flex items-center gap-2 rounded-xl border border-gold-500/30 bg-gold-500/[0.07] px-4 py-3 text-sm text-navy-700">
-                <Landmark className="h-5 w-5 shrink-0 text-gold-600" />
-                Always double-check the account title reads{" "}
-                <span className="font-semibold">
-                  &nbsp;{site.payment.accountTitle}
-                </span>
-                &nbsp;before sending.
-              </div>
             </div>
-
-            <div className="rounded-2xl border border-navy-100 bg-white p-6 shadow-card">
-              <div className="flex items-center gap-3 border-b border-navy-100 pb-4">
-                <Building2 className="h-6 w-6 text-navy-800" />
-                <div>
-                  <p className="font-bold text-navy-900">
-                    {site.payment.bank}
-                  </p>
-                  <p className="text-xs text-navy-500">Account details</p>
-                </div>
-              </div>
-              <div className="mt-4 space-y-3">
-                <CopyField label="Account Title" value={site.payment.accountTitle} />
-                <CopyField label="Account Number" value={site.payment.accountNumber} />
-                <CopyField label="IBAN" value={site.payment.iban} />
-              </div>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <Link href="/pick-and-drop/cust" className="btn-navy">
+                CUST transport
+              </Link>
+              <a
+                href={site.portal.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline"
+              >
+                Student Portal
+              </a>
             </div>
           </div>
         </div>
       </section>
-
-      <PortalSteps />
     </>
   );
 }
